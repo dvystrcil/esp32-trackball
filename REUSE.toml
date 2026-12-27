@@ -1,0 +1,14 @@
+# Licensing of every file (https://reuse.software/spec-3.3/). The LAST matching [[annotations]] wins.
+# Firmware and tests are MIT. The models, and the scripts that build them, are CC BY-NC 4.0.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 dvystrcil"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "cad/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 dvystrcil"
+SPDX-License-Identifier = "CC-BY-NC-4.0"

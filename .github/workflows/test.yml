@@ -1,0 +1,26 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # GitHub-hosted on purpose: public repo, so fork PRs must not reach a self-hosted runner.
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - name: Mouse logic, against a simulated sensor
+        run: test/run.sh
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - name: Compile for the ESP-WROOM-32
+        run: |
+          pipx install platformio==6.2.0
+          pio run
+          test -s .pio/build/esp32dev30/firmware.bin
